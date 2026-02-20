@@ -1,27 +1,63 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Bebas+Neue&family=Syncopate:wght@400;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --black: #000000;
+  --blue: #3B82F6;
+  --amber: #F59E0B;
+  --silver: #C0C8D4;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: auto;
+  background: #000;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #000000;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
+/* Hide scrollbar */
+::-webkit-scrollbar { display: none; }
+* { -ms-overflow-style: none; scrollbar-width: none; }
+
+.font-bebas { font-family: 'Bebas Neue', sans-serif; }
+.font-syncopate { font-family: 'Syncopate', sans-serif; }
+
+.text-metallic {
+  background: linear-gradient(135deg, #e8edf2 0%, #c0c8d4 25%, #ffffff 50%, #c0c8d4 75%, #e8edf2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glow-blue {
+  text-shadow: 0 0 20px rgba(59,130,246,0.9), 0 0 50px rgba(59,130,246,0.5), 0 0 100px rgba(59,130,246,0.2);
+}
+
+.glow-amber {
+  text-shadow: 0 0 20px rgba(245,158,11,0.9), 0 0 50px rgba(245,158,11,0.4);
+}
+
+.loader-bar-glow {
+  box-shadow: 0 0 12px rgba(59,130,246,0.9), 0 0 24px rgba(59,130,246,0.5);
+}
+
+canvas {
+  display: block;
+  image-rendering: -webkit-optimize-contrast;
 }
